@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Une carte pour vous, de la part de Séverine Ferrein (Foncia Transaction Vienne)</title>
-<meta name="description" content="Belles fêtes et belle année 2027. Une carte de Séverine Ferrein, conseillère immobilière chez Foncia Transaction Vienne.">
+<title>Une carte pour vous, de la part de l'équipe Foncia Transaction Vienne</title>
+<meta name="description" content="Belles fêtes et belle année 2027. Une carte de l'équipe Foncia Transaction Vienne.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Une carte pour vous">
-<meta property="og:description" content="Belles fêtes et belle année 2027, de la part de Séverine Ferrein, Foncia Transaction Vienne.">
-<meta property="og:image" content="https://lisebnn.github.io/voeux-foncia/severine/apercu.png">
+<meta property="og:description" content="Belles fêtes et belle année 2027, de la part de l'équipe Foncia Transaction Vienne.">
+<meta property="og:image" content="https://lisebnn.github.io/voeux-foncia/apercu-equipe.png">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
-<meta property="og:url" content="https://lisebnn.github.io/voeux-foncia/severine/">
+<meta property="og:url" content="https://lisebnn.github.io/voeux-foncia/">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#17264A">
 <style>
@@ -263,7 +263,7 @@ legend{font-weight:700; margin-bottom:8px; padding:0}
 }
 .toast.show{opacity:1; transform:translate(-50%,0)}
 
-/* ---------- Mode aperçu (Séverine uniquement) ---------- */
+/* ---------- Mode aperçu (l'équipe uniquement) ---------- */
 .prep{
   position:fixed; left:0; right:0; bottom:0; z-index:15; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
   background:rgba(10,17,36,.92); backdrop-filter:blur(8px); color:var(--neige); font-size:.85rem;
@@ -298,6 +298,9 @@ body.prep-on .intro{padding-bottom:130px}
 @media (min-width:560px){
   .card{padding-bottom:40px}
 }
+.identite,.contact,.paper .bloc{display:none !important}
+.paper{padding-top:18px}
+.rejouer{margin-top:0}
 </style>
 </head>
 <body class="intro-on">
@@ -306,7 +309,7 @@ body.prep-on .intro{padding-bottom:130px}
 <main>
   <!-- Ouverture animée -->
   <section class="intro" id="intro" aria-labelledby="intro-from">
-    <p class="intro-from" id="intro-from">Une carte pour vous, de la part de Séverine</p>
+    <p class="intro-from" id="intro-from">Une carte pour vous, de la part de l'équipe Foncia Vienne</p>
     <div class="scene" id="scene">
       <svg viewBox="0 0 400 520" aria-hidden="true" focusable="false">
 <defs>
@@ -499,15 +502,15 @@ body.prep-on .intro{padding-bottom:130px}
       <h1 id="voeu-titre" tabindex="-1"></h1>
       <div class="voeu-texte" id="voeu-texte"></div>
       <div class="souhaits">
-        <p class="souhaits-titre">Pour 2027, je vous souhaite</p>
+        <p class="souhaits-titre">Pour 2027, nous vous souhaitons</p>
         <ul>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2" fill="#F2B65A"/><path d="M10 2v16M2 10h16" stroke="#17264A" stroke-width="2"/></svg>une maison pleine de rires</li>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2" fill="#F2B65A"/><path d="M10 2v16M2 10h16" stroke="#17264A" stroke-width="2"/></svg>la santé, pour vous et vos proches</li>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2" fill="#F2B65A"/><path d="M10 2v16M2 10h16" stroke="#17264A" stroke-width="2"/></svg>du temps pour ce qui compte vraiment</li>
         </ul>
       </div>
-      <p class="signature"><span>Avec toute ma sympathie,</span>Séverine</p>
-      <p class="equipe">et toute l'équipe Foncia Transaction Vienne</p>
+      <p class="signature sig-equipe"><span>Avec toute notre sympathie,</span>L'équipe Foncia</p>
+      <p class="equipe">Transaction Vienne</p>
     </div>
 
     <div class="paper">
@@ -516,7 +519,7 @@ body.prep-on .intro{padding-bottom:130px}
       </svg>
 
       <div class="identite">
-        <div class="photo" id="photo" aria-hidden="true">SF</div>
+        <div class="photo" id="photo" aria-hidden="true"></div>
         <div>
           <p class="nom" id="nom"></p>
           <p class="role" id="role"></p>
@@ -547,7 +550,7 @@ body.prep-on .intro{padding-bottom:130px}
 <!-- Barre d'aperçu : visible seulement quand le lien n'indique aucun type de client -->
 <div class="prep" id="prep" hidden>
   <div class="prep-inner">
-    <p class="prep-titre">Mode aperçu pour Séverine. Vos clients ne verront pas cette barre.</p>
+    <p class="prep-titre">Mode aperçu pour l'équipe. Vos clients ne verront pas cette barre.</p>
     <button type="button" data-seg="vendeur">Vendeurs</button>
     <button type="button" data-seg="acquereur">Acquéreurs</button>
     <button type="button" data-seg="merci">Vente signée</button>
@@ -575,11 +578,11 @@ body.prep-on .intro{padding-bottom:130px}
    la carte affiche alors « à compléter ».
    ========================================================= */
 const CONFIG = {
-  prenom: "Séverine",
-  nom: "Ferrein",
-  titre: "Conseillère immobilière",
+  prenom: "",
+  nom: "",
+  titre: "",
   agence: "Foncia Transaction Vienne",
-  equipe: false,          // true = carte de toute l'équipe, sans nom
+  equipe: true,           // true = carte de toute l'équipe, sans nom
   telPortable: "",        // ex. "06 12 34 56 78"
   telAgence: "",          // standard de l'agence
   email: "",              // adresse pro
@@ -588,7 +591,7 @@ const CONFIG = {
   lienAvis: "",           // lien « laisser un avis » Google de l'agence
   lienAnnonces: "",       // page des annonces de l'agence
   lienItineraire: "",     // lien Google Maps de l'agence
-  lienCarte: "https://lisebnn.github.io/voeux-foncia/severine/",          // adresse publique de cette page, une fois en ligne
+  lienCarte: "https://lisebnn.github.io/voeux-foncia/",          // adresse publique de cette page, une fois en ligne
   photo: "",              // votre photo (facultatif)
   mentions: {             // mentions obligatoires (loi Hoguet)
     societe: "",          // raison sociale et adresse du siège
@@ -608,7 +611,7 @@ const SEGMENTS = {
       "En cette fin d'année, je vous souhaite de profiter pleinement des fêtes, au chaud, auprès de ceux qui vous sont chers.",
       "Que la nouvelle année vous apporte de la sérénité, de belles surprises et de nouveaux départs réussis. Merci pour la confiance que vous m'accordez."
     ],
-    besoin: { texte: "Une question sur votre vente ? Je reste joignable pendant les fêtes.", bouton: "Faire le point sur ma vente", type: "sms", corps: "Bonjour Séverine, j'aimerais faire le point sur la vente de mon bien." }
+    besoin: { texte: "Une question sur votre vente ? Je reste joignable pendant les fêtes.", bouton: "Faire le point sur ma vente", type: "sms", corps: "Bonjour, j'aimerais faire le point sur la vente de mon bien." }
   },
   acquereur: {
     ouverture: "porte",
@@ -618,7 +621,7 @@ const SEGMENTS = {
       "Je vous souhaite de très belles fêtes, faites de bons repas, de rires et de moments tranquilles avec vos proches.",
       "Pour la nouvelle année, je vous souhaite de la douceur au quotidien, et ce petit coup de cœur qu'on ressent en poussant une porte pour la première fois."
     ],
-    besoin: { texte: "Vos envies ont changé ? Dites-le-moi, je garde l'œil ouvert.", bouton: "Préciser ma recherche", type: "sms", corps: "Bonjour Séverine, je précise ma recherche : " }
+    besoin: { texte: "Vos envies ont changé ? Dites-le-moi, je garde l'œil ouvert.", bouton: "Préciser ma recherche", type: "sms", corps: "Bonjour, je précise ma recherche : " }
   },
   merci: {
     ouverture: "fenetres",
@@ -638,7 +641,7 @@ const SEGMENTS = {
       "Je vous souhaite des fêtes douces et lumineuses, auprès de ceux qui vous sont chers.",
       "Que 2027 vous apporte la sérénité, de belles surprises et beaucoup de bons moments, à vous et à toute votre famille."
     ],
-    besoin: { texte: "Envie de connaître la valeur de votre bien ? L'estimation est offerte et sans engagement.", bouton: "Demander une estimation", type: "sms", corps: "Bonjour Séverine, j'aimerais une estimation de mon bien." }
+    besoin: { texte: "Envie de connaître la valeur de votre bien ? L'estimation est offerte et sans engagement.", bouton: "Demander une estimation", type: "sms", corps: "Bonjour, j'aimerais une estimation de mon bien." }
   },
   equipe: {
     ouverture: "givre",
@@ -658,15 +661,15 @@ const SEGMENTS = {
       "En cette fin d'année, je tenais à vous adresser mes vœux les plus chaleureux.",
       "Que 2027 vous apporte la sérénité, de belles surprises et de nombreux moments partagés avec ceux que vous aimez."
     ],
-    besoin: { texte: "Un projet immobilier en tête ? Je reste à votre écoute.", bouton: "M'écrire un message", type: "sms", corps: "Bonjour Séverine, " }
+    besoin: { texte: "Un projet immobilier en tête ? Je reste à votre écoute.", bouton: "M'écrire un message", type: "sms", corps: "Bonjour, " }
   }
 };
 
 const SMS = {
-  vendeur:   "Bonjour {prénom}, je vous souhaite de très belles fêtes ! Une petite carte pour vous : {lien}?pour=vendeur\nSéverine Ferrein, Foncia Vienne",
-  acquereur: "Bonjour {prénom}, et si 2027 était l'année de votre nouveau chez-vous ? Une petite carte pour vous : {lien}?pour=acquereur\nBelles fêtes ! Séverine, Foncia Vienne",
-  merci:     "Bonjour {prénom}, merci pour votre confiance cette année. J'ai préparé une carte rien que pour vous : {lien}?pour=merci\nTrès belles fêtes, Séverine (Foncia Vienne)",
-  prospect:  "Bonjour {prénom}, Séverine Ferrein de Foncia Vienne. Belles fêtes à vous ! Une carte à gratter vous attend : {lien}?pour=prospect\nRépondez STOP pour ne plus recevoir mes messages."
+  vendeur:   "Bonjour {prénom}, je vous souhaite de très belles fêtes ! Une petite carte pour vous : {lien}?pour=vendeur\nl'équipe Foncia Vienne, Foncia Vienne",
+  acquereur: "Bonjour {prénom}, et si 2027 était l'année de votre nouveau chez-vous ? Une petite carte pour vous : {lien}?pour=acquereur\nBelles fêtes ! l'équipe, Foncia Vienne",
+  merci:     "Bonjour {prénom}, merci pour votre confiance cette année. J'ai préparé une carte rien que pour vous : {lien}?pour=merci\nTrès belles fêtes, l'équipe (Foncia Vienne)",
+  prospect:  "Bonjour {prénom}, l'équipe Foncia Vienne de Foncia Vienne. Belles fêtes à vous ! Une carte à gratter vous attend : {lien}?pour=prospect\nRépondez STOP pour ne plus recevoir mes messages."
 };
 const SMS_LABEL = { vendeur: "Vendeurs", acquereur: "Acquéreurs", merci: "Vente signée", prospect: "Prospects" };
 
@@ -748,8 +751,8 @@ function remplirCarte(){
   if (c.equipe){
     $("#c-sms").innerHTML = '<span class="rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#17264A"/></svg></span>Itinéraire';
     setLink($("#c-sms"), c.lienItineraire);
-  } else setLink($("#c-sms"), c.telPortable ? smsHref(c.telPortable, "Bonjour Séverine, ") : "");
-  setLink($("#c-mail"), mailHref(c.email, "Vos vœux", "Bonjour Séverine,\n\n"));
+  } else setLink($("#c-sms"), c.telPortable ? smsHref(c.telPortable, "Bonjour, ") : "");
+  setLink($("#c-mail"), mailHref(c.email, "Vos vœux", "Bonjour, \n\n"));
 
   const b = s.besoin, btn = $("#besoin-btn");
   $("#besoin-texte").textContent = b.texte;
@@ -946,7 +949,7 @@ $("#c-vcf").addEventListener("click", () => {
   l.push("END:VCARD");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([l.join("\r\n")], { type: "text/vcard;charset=utf-8" }));
-  a.download = "Severine-Ferrein-Foncia-Vienne.vcf";
+  a.download = "Foncia-Transaction-Vienne.vcf";
   document.body.appendChild(a); a.click(); a.remove();
   toast("Fiche contact téléchargée : ouvrez-la pour enregistrer " + (c.equipe ? "notre" : "mon") + " numéro.");
 });
